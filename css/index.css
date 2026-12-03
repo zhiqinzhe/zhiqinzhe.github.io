@@ -1,0 +1,603 @@
+/* 导航栏实际用字的子集字体，体积仅几 KB，优先加载 */
+@font-face {
+    font-family: 'Alimama ShuHeiTi';
+    src: url('../typeface/AlimamaShuHeiTi-Bold-subset.woff2') format('woff2');
+    unicode-range: U+77E5, U+52E4, U+8005, U+6587, U+6863, U+7B14, U+8BB0, U+4E91, U+76D8, U+5728, U+7EBF, U+770B;
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* 完整字体兜底：仅当页面出现子集以外的字符时才会下载 */
+@font-face {
+    font-family: 'Alimama ShuHeiTi';
+    src: url('../typeface/AlimamaShuHeiTi-Bold.woff2') format('woff2'),
+        url('../typeface/AlimamaShuHeiTi-Bold.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+* {
+    -webkit-user-select: none;
+    /* Safari */
+    -moz-user-select: none;
+    /* Firefox */
+    user-select: none;
+    /* 标准语法 */
+}
+
+img {
+    object-fit: cover;
+}
+
+body {
+    width: 100%;
+    max-width: 100vw;
+    min-width: 345px;
+}
+
+body>* {
+    width: 100%;
+}
+
+header {
+    height: 400px;
+    background-image: url("../image/banner.webp");
+    background-position: right;
+    background-size: cover;
+    background-repeat: no-repeat;
+    transition: height 0.1s ease;
+}
+
+main {
+    box-sizing: border-box;
+    padding: 50px 90px 90px 90px;
+}
+
+.navigationBarContainer {
+    width: 100%;
+    height: 88px;
+}
+
+.navigationBar {
+    width: calc(100% - 196px);
+    height: 56px;
+    padding: 16px 98px;
+    transition: 0.1s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navigationBarWhite {
+    background-color: rgba(255, 255, 255, 1);
+}
+
+.navigationBarTranslucent {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.navigationBarWhite,
+.navigationBarTranslucent {
+    box-shadow: 0px 0px 19px 5px rgb(195 195 195 / 25%);
+    -webkit-box-shadow: 0px 0px 19px 5px rgb(195 195 195 / 25%);
+}
+
+.masking {
+    width: 100vw;
+    height: 100vh;
+    display: none;
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.verticalNavigationBar {
+    width: 44%;
+    height: 100%;
+    float: right;
+    background-color: #ffffff;
+}
+
+.logo {
+    max-width: 130px;
+    max-height: 60px;
+    pointer-events: none;
+    /* 阻止了所有指针事件，包括点击和拖动，但它不会阻止鼠标滚轮滚动或文本的选择 */
+
+}
+
+.navigationBarList {
+    width: 700px;
+}
+
+.symbol {
+    width: 36px;
+    height: 36px;
+    display: none;
+}
+
+.navigationBarItem {
+    font-family: 'Alimama ShuHeiTi';
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.navigationBarItem:hover,
+.itemTitle:hover {
+    color: #255696;
+    cursor: pointer;
+}
+
+.navigationBarItem+.navigationBarItem {
+    margin-left: 88px;
+}
+
+.closeContainer {
+    height: 56px;
+    padding: 16px 46px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.close {
+    width: 36px;
+    height: 36px;
+}
+
+.verticalNavigationBarList {
+    width: 56%;
+    margin: 56px auto;
+}
+
+.verticalNavigationBarList>li {
+    list-style: none;
+    font-family: 'Alimama ShuHeiTi';
+    font-weight: bold;
+    font-size: 27px;
+    padding: 54px 0px;
+    text-align: center;
+    transition: 0.1s ease;
+}
+
+.verticalNavigationBarList>li:first-child,
+.verticalNavigationBarList>li+li {
+    border-top: 1px solid #E3E3E3;
+}
+
+.verticalNavigationBarList>li:last-child {
+    border-bottom: 1px solid #E3E3E3;
+}
+
+.textContainer {
+    margin-top: 108px;
+    margin-left: 162px;
+}
+
+.title {
+    font-weight: bold;
+    font-size: 36px;
+    margin-bottom: 26px;
+}
+
+.widePrompt {
+    display: block;
+}
+
+.narrowPrompt {
+    display: none;
+}
+
+.prompt {
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 26px;
+}
+
+.itemList {
+    width: 100%;
+    min-height: 220px;
+    display: grid;
+    grid-template-columns: repeat(3, calc((100% / 3) - 20px));
+    gap: 40px 30px;
+    grid-template-rows: repeat(2, minmax(220px, auto));
+}
+
+.emptyItem {
+    grid-column: 2 / span 2;
+    /* 从第二列开始，跨越两列 */
+    grid-row: 2;
+    /* 在第二行 */
+}
+
+.item,
+.emptyItem {
+    width: 100%;
+    min-height: 220px;
+    border-radius: 3px;
+    box-sizing: border-box;
+    border: 1px solid #EBEBEB;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.itemLogo {
+    width: 170px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.itemLogo>img {
+    max-width: 81%;
+}
+
+.text {
+    height: 100%;
+    box-sizing: border-box;
+    width: calc(100% - 170px);
+    padding: 25px 25px 25px 0px;
+}
+
+.itemTitle {
+    /* height: 26px; */
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 26px;
+}
+
+.content {
+    color: #424352;
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 26px;
+    overflow: hidden;
+    max-height: 151px;
+    text-align: justify;
+    overflow-wrap: break-word;
+    display: -webkit-box;
+    -webkit-line-clamp: 6;
+    -webkit-box-orient: vertical;
+}
+
+.emptyItemPrompt {
+    width: 540px;
+    height: 100%;
+    margin: 0px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.emptyItemTitle {
+    width: calc(100% - 200px);
+    margin-left: 30px;
+    line-height: 26px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #969696;
+}
+
+footer {
+    min-height: 60px;
+    text-align: center;
+    padding: 18px;
+    word-break: break-all;
+    box-sizing: border-box;
+    background-color: #0B0C15;
+}
+
+#lianJe,
+footer>a,
+.itemButton {
+    text-decoration: none;
+}
+
+footer,
+footer>a,
+#lianJe {
+    font-weight: 400;
+    font-size: 14px;
+    color: #FAFBFF;
+    line-height: 26px;
+}
+
+/* 带按钮的卡片：内容截断 5 行，为按钮留出空间，避免撑高卡片 */
+.contentWithButton {
+    max-height: 125px;
+    -webkit-line-clamp: 5;
+}
+
+#lianJe {
+    display: block;
+    background-color: #255696;
+    border-radius: 5px;
+    margin-top: 10px;
+    text-align: center;
+    font-weight: bold;
+    max-height: 26px;
+}
+
+/* 项目类型按钮（预留，禁用状态；补上 href 即可启用），与 #lianJe 同宽 */
+.itemButton {
+    display: block;
+    background-color: #7C9ABE;
+    border-radius: 5px;
+    margin-top: 10px;
+    text-align: center;
+    font-weight: bold;
+    color: #FAFBFF;
+    font-size: 14px;
+    line-height: 26px;
+    max-height: 26px;
+    cursor: not-allowed;
+}
+
+@media screen and (max-width: 1551px) {
+    header {
+        background-position: right -170px top 0px;
+    }
+
+    .navigationBarList {
+        width: 603px;
+    }
+
+    .navigationBarItem+.navigationBarItem {
+        margin-left: 56px;
+    }
+}
+
+@media screen and (max-width: 1300px) {
+    header {
+        background-position: right -300px top 0px;
+    }
+}
+
+@media screen and (max-width: 1268px) {
+    main {
+        padding: 50px;
+    }
+}
+
+
+@media screen and (max-width: 1100px) {
+    .itemList {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px 20px;
+    }
+}
+
+@media screen and (max-width: 1056px) {
+    .emptyItem {
+        display: none;
+    }
+
+    .itemList {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px 30px;
+    }
+}
+
+@media screen and (max-width: 1010px) {
+    .navigationBar {
+        width: calc(100% - 98px);
+        padding: 16px 49px;
+    }
+
+    .textContainer {
+        margin-top: 86px;
+        margin-left: 134px;
+    }
+}
+
+@media screen and (max-width: 860px) {
+    .navigationBarList {
+        width: 561px;
+    }
+
+    .navigationBarItem+.navigationBarItem {
+        margin-left: 42px;
+    }
+}
+
+@media screen and (max-width: 820px) {
+    main {
+        padding: 20px;
+    }
+}
+
+@media screen and (max-width: 800px) {
+    .navigationBar {
+        width: calc(100% - 64px);
+        padding: 16px 32px;
+    }
+
+    .textContainer {
+        margin-top: 100px;
+        margin-left: 116px;
+    }
+}
+
+@media screen and (max-width: 780px) {
+    .navigationBarList {
+        width: 522px;
+    }
+
+    .navigationBarItem+.navigationBarItem {
+        margin-left: 29px;
+    }
+}
+
+@media screen and (max-width: 750px) {
+    main {
+        padding: 10px;
+    }
+
+    .itemList {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px 10px;
+    }
+}
+
+@media screen and (max-width: 760px) {
+    .navigationBarList {
+        width: 495px;
+    }
+
+    .navigationBarItem+.navigationBarItem {
+        margin-left: 20px;
+    }
+}
+
+@media screen and (max-width: 720px) {
+    header {
+        height: 600px;
+        background-image: url("../image/bannerTwo.webp");
+        background-position: right;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    .textContainer {
+        margin-top: 124px;
+    }
+
+    main {
+        padding: 25px;
+    }
+
+    .navigationBar {
+        position: fixed;
+        top: 0px;
+        left: 0px;
+    }
+
+    .navigationBarList {
+        display: none;
+    }
+
+    .symbol {
+        display: block;
+    }
+
+    .itemList {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 20px 0px;
+        grid-template-rows: repeat(4, minmax(220px, auto));
+    }
+}
+
+@media screen and (max-width: 660px) {
+    .textContainer {
+        margin-left: 72px;
+    }
+
+    .verticalNavigationBarList>li {
+        font-size: 24px;
+        padding: 48px 0px;
+    }
+}
+
+@media screen and (max-width: 590px) {
+    .verticalNavigationBarList>li {
+        font-size: 20px;
+        padding: 40px 0px;
+    }
+}
+
+@media screen and (max-width: 550px) {
+    .textContainer {
+        margin-left: 52px;
+    }
+}
+
+@media screen and (max-width: 490px) {
+    .verticalNavigationBarList>li {
+        font-size: 16px;
+        padding: 32px 0px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .textContainer {
+        margin-left: 32px;
+    }
+
+    .verticalNavigationBarList>li {
+        font-size: 16px;
+        padding: 32px 0px;
+    }
+}
+
+@media screen and (max-width: 440px) {
+    .title {
+        font-size: 32px;
+    }
+
+    .widePrompt {
+        display: none;
+    }
+
+    .narrowPrompt {
+        display: block;
+    }
+}
+
+@media screen and (max-width: 388px) {
+    .item {
+        display: block;
+    }
+
+    .itemLogo {
+        margin: 15px auto 0px auto;
+    }
+
+    .text {
+        width: 100%;
+        padding: 15px 12px;
+    }
+
+    .item,
+    .itemLogo,
+    .text {
+        height: auto;
+    }
+
+    .itemTitle {
+        text-align: center;
+    }
+
+    .content {
+        text-indent: 2em;
+    }
+    
+    #lianJe {
+        /* max-height: 26px; */
+        min-height: 32px;
+        line-height: 32px;
+    }
+
+    .verticalNavigationBar {
+        width: 100%;
+    }
+
+    .verticalNavigationBarList>li {
+        font-size: 27px;
+        padding: 54px 0px;
+    }
+}
+
+@media screen and (max-width: 350px) {
+    .title {
+        font-size: 27px;
+    }
+}
+
